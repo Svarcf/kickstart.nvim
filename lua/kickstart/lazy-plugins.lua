@@ -610,25 +610,31 @@ require('lazy').setup({
       },
     },
   },
-
+  { 'EdenEast/nightfox.nvim' },
+  { 'miikanissi/modus-themes.nvim' },
   {
-    -- You can easily change to a different colorscheme.
-    -- Change the name of the colorscheme plugin below, and then
-    -- change the command in the config to whatever the name of that colorscheme is.
-    --
-    -- If you want to see what colorschemes are already installed, you can use `:Telescope colorscheme`.
-
     'catppuccin/nvim',
     name = 'catppuccin',
-    priority = 1000,
-    init = function()
-      -- Load the colorscheme here.
-      -- Like many other themes, this one has different styles, and you could load
-      -- any other, such as 'tokyonight-storm', 'tokyonight-moon', or 'tokyonight-day'.
-      vim.cmd.colorscheme 'catppuccin-mocha'
+  },
+  {
+    'navarasu/onedark.nvim',
+  },
+  {
+    'tiagovla/tokyodark.nvim',
+    opts = {
+      custom_highlights = function(_, palette)
+        return {
+          NeoTreeGitModified = { fg = palette.orange, bold = true },
+          NeoTreeGitUnstaged = { fg = palette.orange, bold = true },
+          NeoTreeModified = { fg = palette.yellow, bold = true },
+        }
+      end,
+    },
+    config = function(_, opts)
+      require('tokyodark').setup(opts) -- calling setup is optional
+      vim.cmd [[colorscheme tokyodark]]
     end,
   },
-
   { 'folke/todo-comments.nvim', event = 'VimEnter', dependencies = { 'nvim-lua/plenary.nvim' }, opts = { signs = false } },
 
   { -- Collection of various small independent plugins/modules

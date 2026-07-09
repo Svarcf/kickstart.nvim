@@ -2,20 +2,19 @@
 -- Author: shadmansaleh
 -- Credit: glepnir
 
--- Color table for highlights
--- stylua: ignore
+local palette = require 'tokyodark.palette'
+
 local colors = {
-  bg       = '#202328',
-  fg       = '#bbc2cf',
-  yellow   = '#ECBE7B',
-  cyan     = '#008080',
-  darkblue = '#081633',
-  green    = '#98be65',
-  orange   = '#FF8800',
-  violet   = '#a9a1e1',
-  magenta  = '#c678dd',
-  blue     = '#51afef',
-  red      = '#ec5f67',
+  bg = palette.bg1,
+  fg = palette.fg,
+  muted = palette.grey,
+  yellow = palette.yellow,
+  cyan = palette.cyan,
+  green = palette.green,
+  orange = palette.orange,
+  purple = palette.purple,
+  blue = palette.blue,
+  red = palette.red,
 }
 
 local conditions = {
@@ -43,7 +42,7 @@ local config = {
       -- right section. Both are highlighted by c theme .  So we
       -- are just setting default looks o statusline
       normal = { c = { fg = colors.fg, bg = colors.bg } },
-      inactive = { c = { fg = colors.fg, bg = colors.bg } },
+      inactive = { c = { fg = colors.muted, bg = colors.bg } },
     },
   },
   sections = {
@@ -93,26 +92,25 @@ ins_left {
   color = function()
     -- auto change color according to neovims mode
     local mode_color = {
-      n = colors.red,
-      i = colors.green,
-      v = colors.blue,
-      [' '] = colors.blue,
-      V = colors.blue,
-      c = colors.magenta,
-      no = colors.red,
+      n = colors.green,
+      i = colors.blue,
+      v = colors.purple,
+      ['\22'] = colors.purple,
+      V = colors.purple,
+      c = colors.yellow,
+      no = colors.green,
       s = colors.orange,
       S = colors.orange,
-      [' '] = colors.orange,
       ic = colors.yellow,
-      R = colors.violet,
-      Rv = colors.violet,
+      R = colors.red,
+      Rv = colors.red,
       cv = colors.red,
       ce = colors.red,
       r = colors.cyan,
       rm = colors.cyan,
       ['r?'] = colors.cyan,
-      ['!'] = colors.red,
-      t = colors.red,
+      ['!'] = colors.orange,
+      t = colors.cyan,
     }
     return { fg = mode_color[vim.fn.mode()] }
   end,
@@ -128,7 +126,7 @@ ins_left {
 ins_left {
   'filename',
   cond = conditions.buffer_not_empty,
-  color = { fg = colors.magenta, gui = 'bold' },
+  color = { fg = colors.blue, gui = 'bold' },
 }
 
 ins_left { 'location' }
@@ -172,7 +170,7 @@ ins_left {
     return msg
   end,
   icon = ' LSP:',
-  color = { fg = '#ffffff', gui = 'bold' },
+  color = { fg = colors.fg, gui = 'bold' },
 }
 
 -- Add components to right sections
@@ -193,7 +191,7 @@ ins_right {
 ins_right {
   'branch',
   icon = '',
-  color = { fg = colors.violet, gui = 'bold' },
+  color = { fg = colors.purple, gui = 'bold' },
 }
 
 ins_right {
